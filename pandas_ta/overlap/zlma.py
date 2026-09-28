@@ -76,7 +76,7 @@ def zlma(
     kwargs.update({"close": close_})
     kwargs.update({"length": length})
 
-    fn = getattr(sys_modules[__name__], mamode)
+    fn = getattr(sys_modules["pandas_ta.overlap"], mamode)
     zlma = fn(**kwargs)
 
     if zlma is None or all(isnan(zlma)):

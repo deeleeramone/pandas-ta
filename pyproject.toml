@@ -1,28 +1,65 @@
-[tool.poetry]
+[project]
 name = "pandas-ta-openbb"
-version = "0.4.23"
+version = "0.4.25"
 description = "Fork of pandas-ta for use with NumPy 2 and OpenBB."
-authors = ["Kevin Johnson <appliedmathkj@gmail.com>"]
+authors = [{ name = "Kevin Johnson", email = "appliedmathkj@gmail.com" }]
 readme = "README.md"
 license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.4",
+    "pandas>=2.2.0",
+    "scipy>=1.15.3",
+    "statsmodels>=0.14.0",
+]
+keywords = [
+    "technical analysis",
+    "finance",
+    "trading",
+    "backtest",
+    "features",
+    "pandas",
+    "numpy",
+    "numba",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+performance = ["numba>=0.63.1"]
+
+[project.urls]
+Repository = "https://github.com/deeleeramone/pandas-ta"
+Upstream = "https://github.com/twopirllc/pandas-ta"
+
+[dependency-groups]
+dev = [
+    "numba>=0.63.1",
+    "pytest>=7.1.2",
+    "ta-lib>=0.6.5",
+    "yfinance>=0.2.36",
+]
+
+[tool.poetry]
 packages = [{ include = "pandas_ta" }]
 
-[tool.poetry.dependencies]
-python = ">=3.10,<4"
-numpy = ">=1.26.4"
-pandas = ">=2.2.0"
-scipy = "^1.15.3"
-statsmodels = "^0.14.0"
-numba = { version = "^0.63.1", optional = true }
-
-[tool.poetry.extras]
-performance = ["numba"]
-
-[tool.poetry.group.dev.dependencies]
-numba = "^0.63.1"
-pytest = "^7.1.2"
-yfinance = ">=0.2.36"
-
 [build-system]
-requires = ["poetry-core"]
+requires = ["poetry-core>=2.0.0"]
 build-backend = "poetry.core.masonry.api"

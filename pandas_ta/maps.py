@@ -1,22 +1,13 @@
-# -*- coding: utf-8 -*-
-import importlib
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as _dist_version
 from importlib.util import find_spec
-from pathlib import Path
 
 from pandas_ta._typing import Dict, IntFloat, ListStr
 
-_dist = str(importlib.metadata.distribution("pandas-ta-openbb"))
-_version = importlib.metadata.version("pandas-ta-openbb")
 try:
-    # Normalize case for Windows systems
-    _here = Path(_dist) / __file__
-    if not _here.exists():
-        # not installed, but there is another version that *is*
-        raise ImportError
-except ImportError:
-    __version__ = "Please install this project with setup.py"
-
-version = __version__ = _version
+    version = __version__ = _dist_version("pandas-ta-openbb")
+except PackageNotFoundError:
+    version = __version__ = "0.0.0"
 
 Imports: Dict[str, bool] = {
     "alphaVantage-api": find_spec("alphaVantageAPI") is not None,
@@ -37,14 +28,9 @@ Imports: Dict[str, bool] = {
     "yfinance": find_spec("yfinance") is not None,
 }
 
-# Not ideal and not dynamic but it works.
-# Will find a dynamic solution later.
 Category: Dict[str, ListStr] = {
-    # Candles
     "candles": ["cdl_pattern", "cdl_z", "ha"],
-    # Cycles
     "cycles": ["ebsw", "reflex"],
-    # Momentum
     "momentum": [
         "ao",
         "apo",
@@ -90,7 +76,6 @@ Category: Dict[str, ListStr] = {
         "uo",
         "willr",
     ],
-    # Overlap
     "overlap": [
         "alligator",
         "alma",
@@ -129,9 +114,7 @@ Category: Dict[str, ListStr] = {
         "wma",
         "zlma",
     ],
-    # Performance
     "performance": ["log_return", "percent_return"],
-    # Statistics
     "statistics": [
         "entropy",
         "kurtosis",
@@ -144,9 +127,7 @@ Category: Dict[str, ListStr] = {
         "variance",
         "zscore",
     ],
-    # Transform
     "transform": ["cube", "ifisher", "remap"],
-    # Trend
     "trend": [
         "adx",
         "alphatrend",
@@ -171,7 +152,6 @@ Category: Dict[str, ListStr] = {
         "xsignals",
         "zigzag",
     ],
-    # Volatility
     "volatility": [
         "aberration",
         "accbands",
@@ -190,8 +170,6 @@ Category: Dict[str, ListStr] = {
         "true_range",
         "ui",
     ],
-    # Volume.
-    # Note: "vp" or "Volume Profile" is excluded since it does not return a Time Series
     "volume": [
         "ad",
         "adosc",
@@ -223,7 +201,6 @@ CANDLE_AGG: Dict[str, str] = {
     "volume": "sum",
 }
 
-# https://www.worldtimezone.com/markets24.php
 EXCHANGE_TZ: Dict[str, IntFloat] = {
     "NZSX": 12,
     "ASX": 11,
@@ -240,7 +217,7 @@ EXCHANGE_TZ: Dict[str, IntFloat] = {
     "BMF": -2,
     "NYSE": -4,
     "TSX": -4,
-    "GENR": 0,  # Generated Data
+    "GENR": 0,
 }
 
 RATE: Dict[str, IntFloat] = {
@@ -248,7 +225,7 @@ RATE: Dict[str, IntFloat] = {
     "MINUTES_PER_HOUR": 60,
     "MONTHS_PER_YEAR": 12,
     "QUARTERS_PER_YEAR": 4,
-    "TRADING_DAYS_PER_YEAR": 252,  # Keep even
+    "TRADING_DAYS_PER_YEAR": 252,
     "TRADING_HOURS_PER_DAY": 6.5,
     "WEEKS_PER_YEAR": 52,
     "YEARLY": 1,
