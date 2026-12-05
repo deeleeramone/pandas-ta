@@ -54,7 +54,6 @@ def fisher(
     lowest_hl2 = hl2_.rolling(length).min()
 
     hlr = high_low_range(highest_hl2, lowest_hl2)
-    hlr[hlr < 0.001] = 0.001
 
     position = ((hl2_ - lowest_hl2) / hlr) - 0.5
 
