@@ -202,6 +202,9 @@ def test_fisher(df):
     assert isinstance(result, DataFrame)
     assert result.name == "FISHERT_9_1"
 
+    scaled = ta.fisher(df.high * 1e-6, df.low * 1e-6)
+    pdt.assert_frame_equal(result, scaled)
+
 
 def test_inertia(df):
     result = ta.inertia(df.close)
