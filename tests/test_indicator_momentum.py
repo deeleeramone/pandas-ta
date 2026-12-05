@@ -74,6 +74,15 @@ def test_cci(df):
     assert isinstance(result, Series)
     assert result.name == "CCI_14_0.015"
 
+    typical_price = (df.high + df.low + df.close) / 3
+    mean_deviation = typical_price.rolling(14).apply(
+        lambda x: (x - x.mean()).abs().mean()
+    )
+    expected = (typical_price - typical_price.rolling(14).mean()) / (
+        0.015 * mean_deviation
+    )
+    pdt.assert_series_equal(result, expected, check_names=False)
+
     try:
         expected = tal.CCI(df.high, df.low, df.close)
         pdt.assert_series_equal(result, expected, check_names=False)
