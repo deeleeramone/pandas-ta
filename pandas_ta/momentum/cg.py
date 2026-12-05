@@ -36,7 +36,7 @@ def cg(
     offset = v_offset(offset)
 
     # Calculate
-    coefficients = range(1, length + 1)
+    coefficients = range(length, 0, -1)
     numerator = close.rolling(length).apply(weights(coefficients), raw=True)
     cg = -numerator / close.rolling(length).sum()
 

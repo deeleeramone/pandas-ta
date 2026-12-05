@@ -101,6 +101,9 @@ def test_cg(df):
     assert isinstance(result, Series)
     assert result.name == "CG_10"
 
+    result = ta.cg(Series([1.0, 2.0, 3.0]), length=3)
+    assert abs(result.iloc[-1] - (-(1 * 3 + 2 * 2 + 3 * 1) / 6)) < 1e-12
+
 
 def test_cmo(df):
     result = ta.cmo(df.close, talib=False)
